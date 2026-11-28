@@ -1,0 +1,221 @@
+# AI Auto Audio Mixer SM — User Guide (English)
+
+**Author:** Serhii Makarenko  
+**DAW Manufacturer Folder:** `AutoMix SM`  
+**Formats:** `AUv2` (Logic Pro, macOS), `VST3` (Reaper, Cubase, FL Studio, Studio One, Ableton Live on macOS & Windows), `Standalone` (`.app` / `.exe`)  
+**Platforms:** macOS 13.0+ (Universal Binary: Apple Silicon `arm64` & Intel `x86_64`) & Windows 10/11 (`x64`)
+
+---
+
+## 1. Overview & Capabilities
+
+**AI Auto Audio Mixer SM** is a modular mixing & mastering plugin suite powered by a deterministic, offline zero-allocation MIR (Music Information Retrieval) engine and cross-track session coordinator:
+
+1. **Real-Time Deterministic MIR Track Analyzer:**
+   - Evaluates **True-Stereo** energy across 6 perceptual frequency bands (`20–80`, `80–250`, `250–800`, `800–2500`, `2.5–6k`, `6–16k Hz`), avoiding phase comb-filtering on doubled or split stereo tracks.
+   - Extracts Crest Factor, Spectral Centroid, Midrange Stereo Width (`250–2500 Hz`), Envelope Tail Persistence (separating decaying `Kick` hits from sustained `Bass`), 3–8 Hz Syllabic Envelope Modulation & Phrase Breath Gaps (`Lead Vocal` cues), Autocorrelation Harmonic Periodicity & Fundamental Pitch, Onset Rate, and Spectral Flatness.
+   - Optionally reads host-supplied DAW track names (`updateTrackProperties`) as a gentle contextual prior rather than a brittle override.
+2. **Cross-Track `Global Learn` Session Coordinator:**
+   - Analyzes **all active tracks simultaneously** from one button press on any plugin instance.
+   - Resolves session context (e.g., disambiguating sustained `Bass` from duplicate `Kick` when a `Drum Bus` or primary `Kick` exists, and surfacing articulate `Lead Vocal` tracks).
+   - Applies automatic **Dynamic Unmasking EQ pockets** (`2400–2900 Hz` against `Lead Vocal` and `~62 Hz` sub-pockets on `Bass` against `Kick/Drums`) plus subtle RMS headroom trims so supporting tracks sit cleanly behind the lead.
+3. **Expanded Music + Voiceover Preset Matrix & 6 Limiter Presets:**
+   - **Separated Singing Vocals & Voiceovers:** Dedicated singing vocal profiles (`Lead Vocal (Male)` / `Lead Vocal (Female)`) grouped under the 5 music genres, plus a dedicated Voiceover / Broadcast section (`Voiceover (Male)` / `Voiceover (Female)`) tailored for **`VO: Radio / Commercial`**, **`VO: Streaming / Podcast`**, **`VO: TV / Broadcast`**, and **`VO: Cinema / Series`**.
+   - Automatically builds the optimal module rack chain and calibrates Gate, De-Esser, EQ mud cleanup, Compressor thresholds, Harmonic Exciter air/warmth, Spreader width, and output trim against your live audio metrics.
+
+---
+
+## 2. Included Modules & Modes
+
+### A. Flexible Dynamic Channel Strip (`AutoMix SM Strip`)
+* **Dynamic `+ ADD` / `×` Modular Stack:** The rack shows only the modules active for your current track (from up to 9 processors: `Gate`, `DeEsser`, `EQ`, `Comp`, `Duck`, `Exciter`, `Spreader`, `Delay`, `Reverb`). Click **`×`** to remove unneeded modules to zero-CPU bypass, **`+ ADD`** to insert any hidden module, or drag slots to reorder processing. Switching presets or running **`TRACK LEARN`** / **`GLOBAL LEARN`** automatically builds the tailored chain (e.g., `Gate > EQ > Comp` on `Kick`; `Gate > DeEsser > EQ > Comp > Exciter > Delay > Reverb` on `Lead Vocal`).
+* **Master Output & Limiter Section (Right):**
+  - `Output Gain`, `Constant-Power Pan` (-3 dB pan law), `MONO` compatibility check, and `Phase Invert (Ø)`.
+  - **Limiter Modes:** `Soft`, `Hard`, and `Brickwall` ceiling protection with **6 Limiter Presets** (`Safe Protect (-0.3 Brick)`, `Acoustic Soft (-1.0 Soft)`, `Studio Glue (Soft)`, `Punchy Master (Hard)`, `Club Loud (Brickwall)`, `Streaming -1 dBTP (Brick)`).
+
+### B. Equalizer (`AutoMix EQ` / EQ Slot)
+Features **3 selectable modes**:
+1. **Standard:** 4-band parametric EQ + 12/24 dB HPF + LPF with **zero latency**.
+2. **Dynamic EQ:** Independent per-band `Dyn Threshold` and `Range` controls with real-time dynamic reduction meters and animated Post-EQ response curves.
+3. **Phase (Linear-Phase + Phase Shift):** Overlap-save FFT FIR equalization preserving transient phase relationships (ideal for drum buses, parallel chains, and mastering), plus adjustable phase rotation (`-180°..+180°`).  
+   > *Latency Note:* `Phase` mode introduces `1024` samples (~21.3 ms at 48 kHz) automatically reported to your DAW for Delay Compensation (`PDC`). `Standard` and `Dynamic` operate at `0` latency.
+
+### C. Compressor (`AutoMix Comp` / Comp Slot)
+* Cubic Hermite soft-knee dynamics processor with `Peak / RMS` detection, `Auto Release`, `Auto Makeup`, `Mix` (for parallel NY-style drum/vocal blending), and live gain-reduction transfer curve display.
+
+### D. Ducking (`AutoMix Duck` / Duck Slot)
+* Sample-accurate tempo-synced rhythmic ducker driven directly by your DAW's `PlayHead` BPM & PPQ grid — no external sidechain routing required.
+* Includes 4 envelope curve types (`Linear`, `Exponential`, `S-Curve`, `Logarithmic`), `Tension`, `Hold`, `Attack`, and `Phase` offset.
+
+### E. Delay & Reverb (`AutoMix Delay` / `AutoMix Reverb`)
+* **Insert vs Aux Routing (`Blend` / `Total Wet`):**
+  - **`Blend`** *(for direct track inserts)*: keeps 100% dry signal while blending wet echoes/reverb cleanly.
+  - **`Total Wet`** *(for Send / Aux Return buses)*: mutes the dry path completely (100% wet signal only).
+* **Reverb 3-Band Wet EQ:** Dedicated `Low`, `Mid`, and `High` shelving/sculpting strictly inside the reverb return path so you can clean muddy low end (`Low -18..-24 dB`) without touching the dry signal.
+
+### F. Noise Gate (`AutoMix Gate` / Gate Slot)
+* Sidechain-filtered noise gate (`SC HPF` / `SC LPF`) with adjustable `Hysteresis` (chatter-free close), soft attenuation `Range`, `Attack` / `Hold` / `Release`, and live `OPEN / HOLD / SHUT` detection meter.
+
+### G. De-Esser (`AutoMix DeEsser` / DeEsser Slot)
+* `Split-Band` (surgical complementary SVF reduction only in the sibilance band) and `Wideband` modes with **`LISTEN S`** solo audition, adjustable `Freq` (`2.5–12 kHz`), `Q Width`, `Threshold`, `Max Cut`, and `Speed`.
+
+### H. Harmonic Exciter (`AutoMix Exciter` / Exciter Slot)
+* Dual-band phase-aligned harmonic enhancer (`Lo-Contour` & `HF Air`):
+  - **`Lo-Warmth` + `Lo Freq`:** adds rich even/odd sub-warmth and vocal/bass chest body.
+  - **`HF Air` + `Air Freq`:** adds silky open top-end clarity without harshness.
+  - **`Phase Contour`:** frequency-dependent all-pass alignment for punchy low-to-high coherence.
+
+### I. Stereo Spreader & Flexible Pseudo-Stereo (`AutoMix Spreader` / Spreader Slot)
+* Deep stereo width & flexible pseudo-stereo workstation:
+  - **`Core Width` (`0–250%`)**, **`HF Air Width` (`0–250%`)**, flexible stereo **`Pan` (`-100%..+100%`)**, and **`Bass Mono`** safety crossover (`20–500 Hz`).
+  - **4 Selectable Pseudo-Stereo Algorithms** with `Pseudo Amount` and `Focus / Spread`:
+    1. **`All-Pass Phase Split`** — 6-stage complementary all-pass phase dispersion (mono-compatible stereo synthesis).
+    2. **`Haas Micro-Delay`** — damped 0.4–22 ms inter-channel micro-delay widening.
+    3. **`Comb Decorrelator`** — lush diffuse decorrelation spread for pads, synths, and backing layers.
+    4. **`Air Sheen Spread`** — high-frequency air diffusion leaving core voice/instrument fundamentals tight in center.
+  - Includes a live **Lissajous Vectorscope** and **Phase Correlation meter (`-1..+1`)**.
+
+---
+
+## 3. Using `TRACK LEARN` and `GLOBAL LEARN`
+
+### Single-Track Analysis — `TRACK LEARN` (10s target)
+1. Insert `AutoMix SM Strip` (or a standalone module) on your track and choose a Genre (`Synthwave`, `Dance/Techno`, `Pop/Modern`, `Rock/Alt`, `Jazz/Acoustic`).
+2. Start DAW playback on a representative busy section of the track (e.g., chorus or main verse).
+3. Click **`TRACK LEARN`**:
+   - The `TRACK MIR ANALYSIS (10s)` monitor appears and measures **only active audio above -60 dBFS** (leading silence does not dilute the average).
+   - Live status shows the estimated role and **Top-2 confidence** (e.g., `Est: Lead Vocal 72% (alt: Keyboards)`).
+   - Once at least ~3.5–10 seconds of active audio are collected, click **`STOP & APPLY`** to lock the role and apply MIR-calibrated settings.
+   - *Master Bus Tip:* When run individually on a full stereo mix bus, `TRACK LEARN` can also detect **`Master Mix / Bus`**, activating mastering EQ shaping and the `Brickwall Limiter` automatically.
+
+### Full-Session Analysis — `GLOBAL LEARN` (20s target)
+1. Place **`AutoMix SM Strip`** across the tracks in your session.
+2. Click **`GLOBAL LEARN`** on **any single** plugin instance.
+3. Play the fullest section of your song (chorus/drop) for ~10–20 seconds (minimum ~6 seconds per active track; the monitor displays per-track progress cards `T1`, `T2`, ...).
+4. Click **`FINISH GLOBAL`** — every instance updates together, resolves session roles (`Bass` vs `Kick`, `Vocal` clarity), and applies cross-track dynamic unmasking pockets automatically.
+
+---
+
+## 4. Best-Practice Mixing Tips
+
+1. **Place `AutoMix` early in the insert chain:** Run `Learn` before heavy stereo modulation, distortion, or long reverb sends whenever possible so the analyzer reads the core acoustic character of the source.
+2. **Use clear DAW track names:** Naming tracks clearly (e.g., `"Lead Vox"`, `"Bass DI"`, `"Gtr Split"`, `"Drums"`) helps the tie-breaker disambiguate borderline raw recordings (such as dark chesty vocals or heavily layered guitars).
+3. **Check the Top-2 Confidence readout on hybrid/split tracks:** If a layered track blends two instruments (e.g., synth + guitar) and picks the secondary layer, check the `alt:` suggestion in the top status bar — you can switch to your intended Role in one click and load or recalibrate cleanly.
+4. **Separate Drum Bus vs Individual Drum Mics:** Use `Drum Bus / Mix` on full drum groups and `Kick`, `Snare`, `Toms`, `Overheads / Cymbals`, or `Percussion` on spot mics.
+5. **Keep `Standard` / `Dynamic` on tracking channels, reserve `Phase` for buses:** Using zero-latency `Standard` / `Dynamic` modes across 40+ tracks keeps CPU usage minimal, while `Phase` shines on drum parallel groups and the master bus.
+
+# AI Auto Audio Mixer SM — Посібник користувача (Українською)
+
+**Розробник:** Serhii Makarenko  
+**Група в DAW:** `AutoMix SM`  
+**Формати:** `AUv2` (Logic Pro, macOS), `VST3` (Reaper, Cubase, FL Studio, Studio One, Ableton Live на macOS та Windows), `Standalone` (`.app` / `.exe`)  
+**Платформи:** macOS 13.0+ (Universal `arm64` + `x86_64`) та Windows 10/11 (`x64`)
+
+---
+
+## 1. Що вміє плагін і як він влаштований
+
+**AI Auto Audio Mixer SM** — це модульний набір для зведення та фіналізації треків, який поєднує:
+1. **Детермінований MIR-аналізатор у реальному часі (Zero-Latency аналіз без хмарних API):**
+   - Розкладає сигнал по 6 перцептивних частотних смугах окремо для лівого та правого каналів (**True Stereo** — без фазового гребінчастого згасання на дабл-треках та широких гітарах).
+   - Оцінює пік-фактор (**Crest Factor**), спектральний центроїд, стереоширину в середині діапазону (`250–2500 Hz`), тривалість післязвуку (**Envelope Tail Ratio** — відрізняє удар `Kick` від тягучого `Bass`), складову артикуляцію та міжфразові паузи (`3–8 Hz` — маркер вокалу), автокореляційну періодичність і основну висоту тону (**Pitch / Periodicity**), частоту атак (**Onset Rate**) та спектральну площинність.
+   - Автоматично враховує підказку з **назви доріжки в DAW** (якщо хост передає її, напр. `"Lead Vox"`, `"Bass"`, `"Бас Гітара"`), але використовує її лише як м’який пріоритет разом із фізикою звуку.
+2. **Крос-трековий координатор `Global Learn`:**
+   - Дозволяє проаналізувати **всі доріжки міксу одночасно** одним натисканням на будь-якому екземплярі плагіна.
+   - Застосовує контекстну корекцію (напр., якщо в сесії вже є `Drum Bus` або `Kick`, інша низькочастотна партія з довгими нотами коректно уточнюється як `Bass`; якщо `Lead Vocal` конкурує з клавішами/гітарами за артикуляцією — уточнюється вокал).
+   - Вирізає **динамічні частотні «кишені» розмаскування (Unmasking)** у гармонійних інструментах (`2400–2900 Hz`) під вокал та у зоні `~62 Hz` у басі під бочку, а також м’яко підрівнює гучність другорядних партій.
+3. **121+ інженерний пресет (`5 музичних жанрів × 19 ролей` + `4 формати войсоверів × 2 голоси`) + 6 пресетів Лімітера:**
+   - Автоматично підлаштовують пороги компресора, гейта та деесера, зрізи мутності в нижній середині (`250–800 Hz`), гармонійне збудження й рівень виходу під реальний сигнал вашої доріжки.
+   - **Чоловічі та жіночі голоси розділено:** окремі пресети для співу (`Lead Vocal (Male)` / `Lead Vocal (Female)`) за жанрами музики та окрема група дикторських/войсовер-пресетів (`Voiceover (Male)` / `Voiceover (Female)`) під формати **`VO: Radio / Commercial`**, **`VO: Streaming / Podcast`**, **`VO: TV / Broadcast`** та **`VO: Cinema / Series`**.
+
+---
+
+## 2. Опис модулів та режимів
+
+### A. Гнучкий модульний Channel Strip (`AutoMix SM Strip`)
+* **Динамічне складання ланцюга (`+ ADD` / `×` та перетягування):** інтерфейс показує лише активні для поточного треку модулі (до 9 можливих: `Gate`, `DeEsser`, `EQ`, `Comp`, `Duck`, `Exciter`, `Spreader`, `Delay`, `Reverb`). Натискайте **`×`**, щоб прибрати зайвий модуль зі стеку (перехід у байпас із 0% CPU), **`+ ADD`**, щоб додати будь-який модуль, або перетягуйте слоти для зміни порядку обробки. Під час запуску **`TRACK LEARN`** / **`GLOBAL LEARN`** або вибору пресета ланцюг збирається автоматично (напр., на `Kick` — лише `Gate > EQ > Comp`; на `Lead Vocal` — `Gate > DeEsser > EQ > Comp > Exciter > Delay > Reverb`).
+* **Master Output & Limiter (права панель):**
+  - `Output Gain`, `Constant-Power Pan` (-3 dB pan law), кнопка `MONO` (перевірка моносумісності), кнопка інверсії фази `Ø`.
+  - **Limiter:** `Soft` (плавне насичення), `Hard` (щільний панч), `Brickwall` (строгий стельовий захист) + 6 готових пресетів від `Acoustic Soft (-1.0 Soft)` до `Club Loud (Brickwall)`.
+
+### B. Equalizer (`AutoMix EQ` / слот EQ)
+Має **3 режими роботи**:
+1. **Standard:** класичний 4-смуговий параметричний еквалайзер + High-Pass (12/24 dB/oct) і Low-Pass з нульовою затримкою.
+2. **Dynamic EQ:** кожна з 4 смуг має незалежні параметри **Dyn Threshold** і **Range**, реагуючи на перевищення рівня саме у своїй частотній смузі. Анімована крива та хвиля **Post-EQ** відображають фактичний результат обробки в реальному часі.
+3. **Phase (Linear-Phase + Phase Shift):** лінійно-фазова FIR-обробка на базі БПФ (без фазових викривлень на переходах, ідеально для барабанної шини та мастер-шини) із додатковим регулятором фазового обертання (`-180°..+180°`).  
+   > *Примітка:* У режимі `Phase` плагін автоматично повідомляє DAW фіксовану затримку `1024` семпли (~21.3 мс при 48 кГц) для точної компенсації (`PDC`). Режими `Standard` та `Dynamic` мають нульову затримку (`0` семплів).
+
+### C. Compressor (`AutoMix Comp` / слот Comp)
+* Компресор із кривою плавного коліна Ерміта (`Hermite Soft-Knee`), перемикачами `Peak / RMS`, `Auto Release`, `Auto Makeup` і ручкою `Mix` для паралельної компресії (зокрема **NY Drum Crush**).
+
+### D. Ducking (`AutoMix Duck` / слот Duck)
+* Ритмічний гейт/сайдчейн-ефект без потреби в зовнішньому тригері, жорстко синхронізований із `PlayHead` темпом та тактовою позицією (`PPQ`) вашої DAW.
+* 4 типи кривих (`Linear`, `Exponential`, `S-Curve`, `Logarithmic`), налаштування натягу `Tension`, часу утримання `Hold`, атаки `Attack` та фазового зсуву `Phase`.
+
+### E. Delay & Reverb (`AutoMix Delay` / `AutoMix Reverb`)
+* **Blend vs Total Wet (Ключова функція маршрутизації):**
+  - **`Blend`** (для вставки в **Insert** каналу): оригінальний (Dry) сигнал залишається на рівні 100%, а регулятор `Mix` плавно додає відбиття/хвіст.
+  - **`Total Wet`** (для посилу **Send / Aux Return**): сухий сигнал повністю прибирається (залишається 100% оброблений ефект), щоб не дублювати гучність сухого треку на Aux-шині.
+* **Reverb 3-Band Wet EQ:** окремі регулятори `Low`, `Mid`, `High` лише для хвоста реверберації — ви можете повністю прибрати гудіння низьких частот із реверберації (`Low -18..-24 dB`), залишаючи хвіст прозорим.
+
+### F. Noise Gate (`AutoMix Gate` / слот Gate)
+* Шумопоглинач із фільтрованим сайдчейном (`SC HPF` / `SC LPF`), гістерезисом (`Hysteresis`) для захисту від деренчання на хвості нот, м’яким полом ослаблення (`Range`) та індикатором стану `OPEN / HOLD / SHUT`.
+
+### G. De-Esser (`AutoMix DeEsser` / слот DeEsser)
+* Двосмуговий (`Split-Band` — вирізає лише шиплячу зону, не приглушуючи весь голос) та широкосмуговий (`Wideband`) деесер із режимом сольного прослуховування сибілянтів **`LISTEN S`** та регульованою добротністю `Q Width` (`2.5–12 kHz`).
+
+### H. Harmonic Exciter (`AutoMix Exciter` / слот Exciter)
+* Фазово-вирівняний двосмуговий гармонійний сатуратор (на кшталт класичних процесорів `Lo-Contour` та `Process`):
+  - **`Lo-Warmth` + `Lo Freq`:** насичує фундамент низьких частот теплими 2-ю й 3-ю гармоніками для щільного тіла голосу, баса чи войсовера.
+  - **`HF Air` + `Air Freq`:** додає шовковистого «повітря» та розбірливості зверху без різкого піску.
+  - **`Phase Contour`:** фазове вирівнювання перехідних характеристик між низом, серединою та верхом.
+
+### I. Stereo Spreader & Flexible Pseudo-Stereo (`AutoMix Spreader` / слот Spreader)
+* Повноцінний інженерний інструмент керування стереобазою та **гнучке псевдостерео**:
+  - **`Core Width` (`0–250%`)** та **`HF Air Width` (`0–250%`)** — незалежне розширення середини та високочастотного повітря.
+  - **4 режими генератора псевдостерео (`Pseudo Type`)** із регуляторами `Pseudo Amount` та `Focus/Spread`:
+    1. **`All-Pass Phase Split`** — 6 каскадів комплементарних всепропускних фільтрів для натурального перетворення моно у широке стерео.
+    2. **`Haas Micro-Delay`** — делікатна затримка 0.4–22 мс з демпфуванням для відчуття глибини й ширини.
+    3. **`Comb Decorrelator`** — делікатна гребінчаста декореляція для стерео-хорус/дабл-трекового об’єму.
+    4. **`Air Sheen Spread`** — високочастотне дифузне розширення верху (ідеально для вокалу й інструментів, лишаючи середину сфокусованою).
+  - **`Pan` (`-100%..+100%`)** для гнучкого позиціювання розширеного сигналу + **`Bass Mono`** (автоматичне зведення низу нижче вибраної частоти у моно) + живий векторскоп Ліссажу й індикатор кореляції фази (`-1..+1`).
+
+---
+
+## 3. Як правильно користуватися `TRACK LEARN` та `GLOBAL LEARN`
+
+### Індивідуальне сканування одного треку — `TRACK LEARN` (до 10 с)
+1. Поставте `AutoMix SM Strip` (або потрібний модуль) на трек.
+2. Оберіть жанр (`Synthwave`, `Dance/Techno`, `Pop/Modern`, `Rock/Alt`, `Jazz/Acoustic`).
+3. Увімкніть відтворення насиченого фрагмента треку (напр., приспів або основний грув).
+4. Натисніть кнопку **`TRACK LEARN`**:
+   - З’явиться панель моніторингу `TRACK MIR ANALYSIS (10s)`, яка рахує **лише активний звук (> -60 dBFS)** — тиша перед партією не псує статистику!
+   - У лівій частині панелі показується поточна оцінка інструмента та **рівень упевненості (Top-2)**, наприклад: `Est: Lead Vocal 72% (alt: Keyboards)`.
+   - Для надійного результату достатньо 3.5–10 секунд активного звучання. Натисніть **`STOP & APPLY`** — плагін застосує роль, підкалібрує пресет і покаже фінальну точність у правому верхньому рядку стану.
+   - *Примітка:* У режимі `TRACK LEARN` плагін також уміє визначати повний мікс **`Master Mix / Bus`** (якщо ви поставили його на Master Bus), автоматично вмикаючи режим фіналізації та `Brickwall Limiter`.
+
+### Комплексне сканування всього проєкту — `GLOBAL LEARN` (до 20 с)
+1. Вставте **`AutoMix SM Strip`** на кожну потрібну доріжку проєкту (вокал, бас, барабани/бочка, гітари, клавішні, педи тощо).
+2. На **будь-якому одному** з екземплярів натисніть **`GLOBAL LEARN`**:
+   - Усі активні плагіни в проєкті одночасно почнуть збір характеристик.
+   - Шкала `GLOBAL ANALYSIS (20s)` покаже окремі картки по всіх доріжках (`T1`, `T2`, ...) із відсотком заповнення активного звуку та поточною роллю.
+3. Дайте зіграти найповнішому фрагменту пісні (оптимально 10–20 секунд, мінімум 6 секунд на кожну партію).
+4. Натисніть **`FINISH GLOBAL`**:
+   - Усі екземпляри одночасно отримають свої ролі, виконається контекстна перевірка конфліктів (Bass vs Kick, Lead Vocal vs Keys/Guitars), а на другорядних інструментах автоматично з’являться м’які динамічні розмаскувальні зрізи.
+
+---
+
+## 4. Практичні поради для максимальної точності
+
+1. **Ставте `AutoMix` першим або другим слотом (до важких креативних ефектів):**
+   Якщо перед `AutoMix` на вокалі вже висить сильний хорус чи довгий ділей, а на гітарі — радикальне викривлення тембру, характеристики розмиваються. Оптимально давати плагіну «чистий» вихід інструмента або запису/синтезатора.
+2. **Підписуйте доріжки в DAW зрозумілими іменами:**
+   Назви типу `Lead Vox`, `Бас DI`, `Drums`, `El Guitar`, `Piano` працюють як легка інтелектуальна підказка в спірних випадках (коли, наприклад, дуже низький густий вокал за спектром межує з електропіано або гібридна гітара наближається до клавішних).
+3. **Розщеплені та підмішані треки («гібридне звучання»):**
+   Якщо одна доріжка містить одночасно підмішаний синтезатор + гітару або кілька шарів, погляньте на **другий варіант (`alt: ...`)** у верхньому статусі після завершення Learn. Якщо акустично ближчим виявився другий інструмент — просто оберіть потрібну роль вручну у випадаючому меню `Role` і натисніть **`LOAD PRESET`** (або повторіть `TRACK LEARN`).
+4. **Шина ударних (`Drum Bus`) проти окремих барабанів:**
+   - Ставте роль `Drum Bus / Mix` на групу ударних (або скористайтеся `Global Learn` під час повного біту).
+   - На окремі мікрофони живих барабанів доступні спеціалізовані пресети `Kick`, `Snare`, `Toms`, `Overheads / Cymbals`, `Percussion`.
+5. **Економія ресурсів у великих сесіях:**
+   - Режими `EQ Standard` / `EQ Dynamic` споживають мінімум CPU.
+   - Вмикайте `EQ Phase` лише там, де критична лінійність фази (паралельні шини ударних, бас із розділенням смуг, фінальна мастер-шина).
