@@ -1,0 +1,63 @@
+# Ліцензійна угода / End-User License Agreement (EULA)
+**AI Auto Audio Mixer SM (AUv2 / VST3 / Standalone)**  
+**Copyright © 2026 Serhii Makarenko. All rights reserved.**
+
+---
+
+## 🇺🇦 УКРАЇНСЬКА ВЕРСІЯ
+
+### 1. УМОВИ ВИКОРИСТАННЯ (GRANT OF LICENSE)
+Цей програмний продукт надається безкоштовно у форматі «як є» (`AS IS`).  
+Користувачеві надається невиключне безстрокове право встановлювати та використовувати цей плагін на необмеженій кількості комп’ютерів для будь-яких цілей, включно зі створенням, зведенням і мастерингом комерційних і некомерційних музичних творів, аудіо- та відеопродукції. Жодні роялті або відрахування Автору за створений за допомогою плагіна матеріал не вимагаються.
+
+### 2. ОБМЕЖЕННЯ (RESTRICTIONS)
+- Програмне забезпечення поширюється безоплатно як закритий програмний продукт (closed-source freeware). Вихідний код залишається інтелектуальною власністю Автора.
+- Забороняється продаж, оренда, лізинг, платна субліцензія або включення бінарних файлів плагіна до комерційних платних бандлів без письмового дозволу Автора.
+- Забороняється реверс-інжиніринг, декомпіляція, дизасемблювання або модифікація виконуваного коду плагіна, за винятком випадків, прямо передбачених імперативними нормами чинного законодавства.
+- Забороняється видалення або зміна імені Автора (**Serhii Makarenko**), авторських маркувань та найменування **"AI Auto Audio Mixer SM"** / **"AutoMix SM"** у файлах, метаданих або інтерфейсі програми.
+
+### 3. ПОХОДЖЕННЯ АЛГОРИТМІВ ТА НЕЗАЛЕЖНА РОЗРОБКА (ALGORITHM PROVENANCE & INDEPENDENT IMPLEMENTATION)
+Усі алгоритми цифрової обробки звуку (DSP), математичні моделі, спектральний і часовий аналіз (MIR) та правила зведення в **AI Auto Audio Mixer SM** є результатом незалежної авторської реалізації, побудованої на:
+- загальновідомих фундаментальних принципах теорії цифрової обробки сигналів (фільтри змінної стану SVF, лінійно-фазова FIR-згортка через БПФ, кубічна інтерполяція Ерміта для компресії з м’яким коліном, мережі затримок FDN із матрицею Адамара, дробова інтерполяція лінії затримки, детектор огинаючої з гістерезисом, спліт-бенд деесер на комплементарних SVF-фільтрах, фазово-вирівняне двосмугове гармонійне збудження, комплементарне фазове псевдостерео на всепропускних фільтрах Шредера, ефект Гааса та M/S-розширення, вимірювання гучності LUFS за ITU-R BS.1770, автокореляційний аналіз періодичності);
+- відкритих науково-інженерних публікаціях (IEEE, AES), відкритих аудіодатасетах, підручниках із психоакустики й звукорежисури та узагальнених акустичних властивостях музичних інструментів.
+
+Плагін створений за принципом **незалежної чистої розробки (clean-room C++20 implementation)** і **не містить** запозиченого вихідного коду, декомпільованих фрагментів, запатентованих комерційних секретів, закритих нейромережевих ваг чи пропрієтарних датасетів будь-яких інших комерційних або сторонніх виробників. Незважаючи на безкоштовне розповсюдження, кожна формула, топологія фільтрів та векторний інтерфейс є власними математичними напрацюваннями Автора на основі відкритих джерел, без будь-якої афіліації чи порушення прав конкурентів. Схожість окремих стандартних категорій інструментів, жанрів чи базових прийомів звукорежисури (наприклад, High-Pass фільтрація, динамічний еквалайзер, паралельна компресія або вирізання частотних конфліктів) зумовлена універсальною інженерною практикою аудіоіндустрії.
+
+### 4. ВІДМОВА ВІД ГАРАНТІЙ (DISCLAIMER OF WARRANTY)
+Автор не несе відповідальності за будь-які прямі чи непрямі збитки, втрату даних, звукових проєктів або збої в роботі робочих станцій (DAW), що виникли внаслідок використання або неможливості використання цього програмного забезпечення. Програмне забезпечення надається без жодних явних чи прихованих гарантій.
+
+### 5. СТОРОННІ КОМПОНЕНТИ ТА ТОРГОВІ МАРКИ (THIRD-PARTY FRAMEWORKS & TRADEMARKS)
+- Продукт створено з використанням фреймворку **JUCE 8** (*Raw Material Software Ltd.*) на умовах комерційної ліцензії **JUCE 8 End User Licence Agreement (тариф Starter)** для розповсюдження програмного забезпечення із закритим кодом.
+- Формат плагінів **VST3** використано на умовах ліцензії **Steinberg VST3 SDK**; *VST є зареєстрованою торговою маркою Steinberg Media Technologies GmbH* («VST is a trademark of Steinberg Media Technologies GmbH»).
+- Формат плагінів **Audio Unit (AUv2)** для macOS використано з урахуванням стандартних ліцензій **Apple AudioUnitSDK** (Apache 2.0).
+- Усі права на відповідні сторонні технології та торгові марки належать їхнім правовласникам.
+
+---
+
+## 🇬🇧 ENGLISH VERSION
+
+### 1. GRANT OF LICENSE
+This software product is provided free of charge on an **"AS IS"** basis.  
+The Author grants the User a non-exclusive, perpetual, worldwide license to install and use this plugin suite on an unlimited number of computers for any personal, educational, non-commercial, or commercial music production, mixing, and mastering purposes. No royalties or fees are required by the Author for any audio, music, or video material produced using the plugin.
+
+### 2. RESTRICTIONS
+- This software is distributed free of charge as closed-source freeware. The underlying source code remains the proprietary intellectual property of the Author.
+- You may not sell, rent, lease, sublicense for a fee, or bundle the plugin binaries inside paid commercial software packages without the prior written permission of the Author.
+- You may not reverse-engineer, decompile, disassemble, or modify the executable binaries of the plugin, except strictly to the extent permitted by applicable mandatory law.
+- You may not remove or alter the Author’s name (**Serhii Makarenko**), copyright notices, or the product designations **"AI Auto Audio Mixer SM"** and **"AutoMix SM"** in any files, metadata, or user interface elements.
+
+### 3. ALGORITHM PROVENANCE & INDEPENDENT IMPLEMENTATION
+All digital signal processing (DSP) algorithms, mathematical models, deterministic Music Information Retrieval (MIR) feature extractors, and preset engineering profiles inside **AI Auto Audio Mixer SM** were independently designed and implemented by the Author based on:
+- standard, well-established mathematical and signal-processing foundations (State Variable Filters, overlap-save FFT Linear-Phase FIR filtering, Hermite spline soft-knee compression, Hadamard Feedback Delay Networks, Lagrange fractional delay interpolation, hysteresis-gated sidechain envelope followers, complementary SVF split-band de-essing, phase-aligned dual-band harmonic excitation, Schroeder complementary all-pass phase decorrelation pseudo-stereo, Haas precedence micro-delay & M/S widening, ITU-R BS.1770 LUFS loudness weighting, time-domain autocorrelation analysis);
+- publicly available academic signal-processing literature (IEEE, AES), open-source audio datasets, general acoustics principles, and established audio-engineering practice.
+
+This software is an independent **clean-room C++20 implementation** and **does not use** copied source code, reverse-engineered logic, patented trade secrets, proprietary neural-network weights, or confidential datasets belonging to any third-party plugin vendor or competitor. Even though distributed free of charge, all DSP equations, filter topologies, and vector UI renderers are original implementations authored from open mathematical foundations without any third-party affiliation or infringement. Any conceptual overlap in standard audio-engineering categories (such as high-pass filtering, dynamic EQ unmasking, sidechain/PPQ ducking, or instrument role presets) reflects common physical principles and universal mixing engineering practice.
+
+### 4. DISCLAIMER OF WARRANTY
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES, LOSS OF DATA, OR DAW SESSION CRASHES ARISING OUT OF THE USE OF OR INABILITY TO USE THIS SOFTWARE.
+
+### 5. THIRD-PARTY FRAMEWORKS & TRADEMARKS
+- Built with the **JUCE 8** framework (*Raw Material Software Ltd.*) under the terms of the **JUCE 8 End User Licence Agreement (Starter tier)** permitting closed-source binary distribution.
+- **VST3** support is built using the **Steinberg VST3 SDK**; *VST is a trademark of Steinberg Media Technologies GmbH*.
+- **Audio Unit (AUv2)** support on macOS uses the **Apple AudioUnitSDK** (Apache License 2.0).
+- All third-party trademarks and SDK copyrights remain the property of their respective owners.
