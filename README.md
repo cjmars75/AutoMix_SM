@@ -2,6 +2,10 @@
 
 **AI Auto Audio Mixer SM** — безкоштовний професійний набір аудіоплагінів (`AUv2`, `VST3`, `Standalone`) для **macOS** та **Windows** із детермінованим MIR-аналізатором доріжок у реальному часі, міжтрековим координатором сесії (`Global Learn`) та модульним канальним процесором.
 
+> ⚠️ **Важлива примітка щодо зведення / Important Mixing Note:**  
+> Режими сканування й автоміксу (`TRACK LEARN` / `GLOBAL LEARN`) створені як **початковий орієнтир для прискорення роботи**, а не фінальна звукова картина — звукорежисер завжди має прослуховувати мікс і докручувати параметри вручну. Не зловживайте просторовими обробками (`Reverb`, `Delay`, `Spreader` / псевдостерео), щоб мікс не потрапив у протифазу, і **завжди перевіряйте мікс у монорежимі** (`MONO`).  
+> *(`TRACK LEARN` / `GLOBAL LEARN` provide a fast starting-point orientation, not a final mix. Always listen critically and fine-tune by ear, avoid overusing spatial FX to prevent phase cancellation, and always check your mix in `MONO`.)*
+
 **Author / Автор:** Serhii Makarenko  
 **Plugin Manufacturer Menu in DAW:** `AutoMix SM`  
 **Platforms / Платформи:**
