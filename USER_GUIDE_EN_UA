@@ -79,7 +79,7 @@ Features **3 selectable modes**:
 
 ## 3. Using `TRACK LEARN` and `GLOBAL LEARN`
 
-> ⚠️ **Important:** `TRACK LEARN` and `GLOBAL LEARN` are **initial orientation tools designed to speed up your workflow**, not a final "set-and-forget" mix. An audio engineer should always listen critically after scanning and fine-tune parameters by ear to achieve the finished sound picture.
+⚠️ **Important:** `TRACK LEARN` and `GLOBAL LEARN` are **initial orientation tools designed to speed up your workflow**, not a final "set-and-forget" mix. An audio engineer should always listen critically after scanning and fine-tune parameters by ear to achieve the finished sound picture.
 
 ### Single-Track Analysis — `TRACK LEARN` (10s target)
 1. Insert `AutoMix SM Strip` (or a standalone module) on your track and choose a Genre (`Synthwave`, `Dance/Techno`, `Pop/Modern`, `Rock/Alt`, `Jazz/Acoustic`).
@@ -186,7 +186,7 @@ Features **3 selectable modes**:
 
 ## 3. Як правильно користуватися `TRACK LEARN` та `GLOBAL LEARN`
 
-> ⚠️ **Важливо:** Режим сканування й автоміксу (`TRACK LEARN` / `GLOBAL LEARN`) — це **початковий орієнтир для прискорення роботи**, а не остаточний результат, який видає фінальну звукову картину. Після автоналаштування інженер / звукорежисер обов’язково має прослуховувати матеріал і докручувати параметри вручну під конкретний мікс.
+⚠️ **Важливо:** Режим сканування й автоміксу (`TRACK LEARN` / `GLOBAL LEARN`) — це **початковий орієнтир для прискорення роботи**, а не остаточний результат, який видає фінальну звукову картину. Після автоналаштування інженер / звукорежисер обов’язково має прослуховувати матеріал і докручувати параметри вручну під конкретний мікс.
 
 ### Індивідуальне сканування одного треку — `TRACK LEARN` (до 10 с)
 1. Поставте `AutoMix SM Strip` (або потрібний модуль) на трек.
